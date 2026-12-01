@@ -18,6 +18,7 @@ env:
   AWS_REGION: ap-south-1
   ACCOUNT: "131105490139"
   ENVIRONMENT: ${{ github.ref_name == 'main' && 'prod' || 'staging' }}
+  TAG_ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
   STACK: ${{ github.ref_name == 'main' && 'clueso-design-prod' || 'clueso-design-staging' }}
   DOMAIN: ${{ github.ref_name == 'main' && 'clueso.design' || 'staging.clueso.design' }}
   ECR_REPO: clueso-design/web
@@ -63,6 +64,7 @@ jobs:
             --role-arn "$CFN_ROLE" \
             --capabilities CAPABILITY_NAMED_IAM \
             --no-fail-on-empty-changeset \
+            --tags Pod=clueso SubPod=clueso-design Environment="$TAG_ENVIRONMENT" \
             --parameter-overrides \
               Environment="$ENVIRONMENT" \
               DomainName="$DOMAIN" \
