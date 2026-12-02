@@ -239,6 +239,13 @@ Resources:
         - ContainerName: web
           ContainerPort: 3000
           TargetGroupArn: !Ref TargetGroup
+      # Cost allocation (ENG-11703): tasks inherit these.
+      EnableECSManagedTags: true
+      PropagateTags: SERVICE
+      Tags:
+        - { Key: Pod, Value: clueso }
+        - { Key: SubPod, Value: clueso-design }
+        - { Key: Environment, Value: !If [IsProd, production, staging] }
 
   WwwRedirectFunction:
     Type: AWS::CloudFront::Function
