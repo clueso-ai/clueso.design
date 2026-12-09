@@ -143,6 +143,10 @@ Resources:
       SecurityGroups: [!Ref AlbSecurityGroup]
       LoadBalancerAttributes:
         - { Key: idle_timeout.timeout_seconds, Value: "60" }
+        # Both stacks live in the prod account, so both log (ENG-12440).
+        - { Key: access_logs.s3.enabled, Value: "true" }
+        - { Key: access_logs.s3.bucket, Value: !Sub "clueso-alb-access-logs-${AWS::Region}" }
+        - { Key: access_logs.s3.prefix, Value: !Ref AWS::StackName }
 
   TargetGroup:
     Type: AWS::ElasticLoadBalancingV2::TargetGroup
